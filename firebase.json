@@ -1,0 +1,11 @@
+{
+  "hosting": {
+    "site": "eid-salami-ad2e2",
+    "public": ".",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ]
+  }
+}

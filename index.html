@@ -1,0 +1,2091 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eid Salami Premium</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+    }
+
+    :root{
+      --bg1:#1bab82;
+      --bg2:#2cf2bd;
+      --bg3:#b8ddd5;
+      --gold1:#6bb7a8;
+      --gold2:#8fd3c7;
+      --gold3:#f4fffc;
+      --border:rgba(76,140,128,.18);
+      --text:#16332d;
+      --muted:rgba(22,51,45,.68);
+      --soft:#2f6b61;
+      --glass:rgba(255,255,255,.35);
+      --panel:#ffffff;
+      --panelText:#18312c;
+      --pink1:#8ccdc0;
+      --pink2:#63b7a6;
+      --shadow:0 24px 70px rgba(32,78,70,.16);
+    }
+
+    html,body{
+      min-height:100%;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      background:radial-gradient(circle at top, #47cd78 0%, var(--bg1) 20%, var(--bg2) 55%, var(--bg3) 100%);
+      color:var(--text);
+      overflow:hidden;
+      position:relative;
+      cursor:none;
+    }
+
+    .patternBg{
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      z-index:0;
+      opacity:.18;
+      background-image:
+        radial-gradient(circle at 25px 25px, rgba(107,183,168,.16) 2px, transparent 2px),
+        radial-gradient(circle at 75px 75px, rgba(107,183,168,.09) 2px, transparent 2px),
+        linear-gradient(45deg, rgba(107,183,168,.04) 25%, transparent 25%, transparent 75%, rgba(107,183,168,.04) 75%),
+        linear-gradient(-45deg, rgba(107,183,168,.04) 25%, transparent 25%, transparent 75%, rgba(107,183,168,.04) 75%);
+      background-size:100px 100px,100px 100px,60px 60px,60px 60px;
+      animation:patternMove 24s linear infinite;
+    }
+
+    @keyframes patternMove{
+      0%{background-position:0 0,0 0,0 0,0 0}
+      100%{background-position:100px 0,-100px 100px,60px 60px,-60px 60px}
+    }
+
+    .bgGlow{
+      position:fixed;
+      inset:0;
+      overflow:hidden;
+      pointer-events:none;
+      z-index:0;
+    }
+
+    .orb{
+      position:absolute;
+      border-radius:50%;
+      filter:blur(20px);
+      opacity:.16;
+      animation:floatOrb linear infinite;
+    }
+
+    .orb1{width:240px;height:240px;background:#8fd3c7;top:6%;left:-60px;animation-duration:16s}
+    .orb2{width:180px;height:180px;background:#b7ebe2;right:-50px;top:20%;animation-duration:20s}
+    .orb3{width:230px;height:230px;background:#6bb7a8;left:18%;bottom:-60px;animation-duration:19s}
+
+    @keyframes floatOrb{
+      0%{transform:translateY(0) translateX(0) scale(1)}
+      50%{transform:translateY(-24px) translateX(16px) scale(1.08)}
+      100%{transform:translateY(0) translateX(0) scale(1)}
+    }
+
+    .stars{
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      z-index:0;
+      opacity:.55;
+      background-image:
+        radial-gradient(1px 1px at 10% 20%, #2861da, transparent 60%),
+        radial-gradient(1px 1px at 30% 80%, #122ae4, transparent 60%),
+        radial-gradient(1px 1px at 55% 35%, #ffffff, transparent 60%),
+        radial-gradient(1px 1px at 70% 60%, #f0fffb, transparent 60%),
+        radial-gradient(1px 1px at 90% 15%, #ffffff, transparent 60%),
+        radial-gradient(2px 2px at 22% 45%, #f6fffc, transparent 60%),
+        radial-gradient(2px 2px at 80% 85%, #4896c7, transparent 60%);
+      animation:twinkle 4s ease-in-out infinite alternate;
+    }
+
+    @keyframes twinkle{
+      from{opacity:.35}
+      to{opacity:.75}
+    }
+
+    .moon{
+      position:fixed;
+      top:18px;
+      right:14px;
+      width:76px;
+      height:76px;
+      border-radius:50%;
+      background:radial-gradient(circle at 30% 30%, #ffffff, #eefdfa 42%, #bde8df 72%, #79c5b7 100%);
+      box-shadow:0 0 40px rgba(143,211,199,.28),0 0 110px rgba(107,183,168,.16);
+      animation:floatMoon 3.2s ease-in-out infinite alternate;
+      pointer-events:none;
+      z-index:1;
+    }
+
+    @keyframes floatMoon{
+      from{transform:translateY(0)}
+      to{transform:translateY(10px)}
+    }
+
+    .lantern{
+      position:fixed;
+      top:82px;
+      font-size:28px;
+      opacity:.9;
+      z-index:1;
+      pointer-events:none;
+      filter:drop-shadow(0 6px 12px rgba(0,0,0,.14));
+      animation:swing 3s ease-in-out infinite alternate;
+    }
+
+    .lantern-left{left:14px}
+    .lantern-right{right:94px}
+
+    @keyframes swing{
+      from{transform:rotate(-6deg) translateY(0)}
+      to{transform:rotate(6deg) translateY(10px)}
+    }
+
+    #goldCursor{
+      position:fixed;
+      width:18px;
+      height:18px;
+      border-radius:50%;
+      pointer-events:none;
+      z-index:10060;
+      background:radial-gradient(circle, rgba(209, 207, 58, 0.95) 0%, rgba(143,211,199,.85) 45%, rgba(143,211,199,0) 75%);
+      box-shadow:0 0 18px rgba(107,183,168,.45);
+      transform:translate(-50%,-50%);
+    }
+
+    #loading{
+      position:fixed;
+      inset:0;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      gap:12px;
+      background:linear-gradient(135deg,#5091e6,#0ddcaf);
+      z-index:9999;
+    }
+
+    #loading h1{
+      font-size:30px;
+      animation:blink 1s infinite alternate;
+      text-align:center;
+      padding:0 16px;
+      color:#184138;
+    }
+
+    #loading p{
+      color:#31685d;
+      font-size:14px;
+    }
+
+    @keyframes blink{
+      from{opacity:.45}
+      to{opacity:1}
+    }
+
+    #toast{
+      position:fixed;
+      left:50%;
+      bottom:20px;
+      transform:translateX(-50%) translateY(20px);
+      background:rgba(95, 222, 171, 0.96);
+      color:#14302a;
+      padding:12px 18px;
+      border-radius:14px;
+      border:1px solid rgba(76,140,128,.12);
+      box-shadow:0 15px 40px rgba(32,78,70,.16);
+      opacity:0;
+      pointer-events:none;
+      transition:.32s ease;
+      z-index:10000;
+      font-size:14px;
+      max-width:92%;
+      text-align:center;
+      backdrop-filter:blur(10px);
+    }
+
+    #toast.show{
+      opacity:1;
+      transform:translateX(-50%) translateY(0);
+    }
+
+    canvas#confetti,
+    canvas#trailCanvas{
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      z-index:20;
+    }
+
+    #trailCanvas{z-index:3}
+
+    #main{
+      display:none;
+      max-width:440px;
+      margin:0 auto;
+      padding:74px 14px 30px;
+      text-align:center;
+      position:relative;
+      z-index:4;
+    }
+
+    .topBar{
+      display:flex;
+      justify-content:flex-end;
+      margin-bottom:14px;
+    }
+
+    .langBtn,.toolBtn,.themeBtn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+      width:100%;
+      padding:11px 14px;
+      border-radius:999px;
+      background:linear-gradient(145deg, rgba(255,255,255,.55), rgba(255,255,255,.18));
+      border:1px solid var(--border);
+      color:var(--text);
+      font-size:13px;
+      backdrop-filter:blur(12px);
+      cursor:pointer;
+      font-weight:800;
+      transition:.25s ease;
+    }
+
+    .themeBtn.active{
+      background:linear-gradient(135deg,var(--gold1),var(--gold2));
+      color:#10322b;
+      border-color:transparent;
+      box-shadow:0 10px 25px rgba(107,183,168,.24);
+    }
+
+    .title{
+      font-size:24px;
+      line-height:1.35;
+      margin-bottom:8px;
+      min-height:62px;
+      text-shadow:0 12px 40px rgba(0,0,0,.08);
+      letter-spacing:.2px;
+    }
+
+    .subtitle{
+      color:var(--muted);
+      font-size:14px;
+      line-height:1.7;
+      margin-bottom:16px;
+    }
+
+    .countdownLabel{
+      margin-bottom:9px;
+      font-size:13px;
+      color:var(--soft);
+      font-weight:800;
+      letter-spacing:.3px;
+      opacity:.95;
+    }
+
+    .countdownWrap{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:8px;
+      margin:0 auto 18px;
+      max-width:360px;
+    }
+
+    .countdownItem{
+      position:relative;
+      padding:11px 6px;
+      border-radius:18px;
+      background:linear-gradient(145deg, rgba(255,255,255,.55), rgba(255,255,255,.18));
+      border:1px solid rgba(76,140,128,.12);
+      backdrop-filter:blur(12px);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 10px 24px rgba(32,78,70,.08);
+      overflow:hidden;
+    }
+
+    .countdownItem::before{
+      content:"";
+      position:absolute;
+      top:0;
+      left:50%;
+      transform:translateX(-50%);
+      width:65%;
+      height:2px;
+      border-radius:999px;
+      background:linear-gradient(90deg, transparent, var(--gold1), transparent);
+      opacity:.95;
+    }
+
+    .countdownItem b{
+      display:block;
+      font-size:18px;
+      line-height:1;
+      margin-bottom:5px;
+      font-weight:900;
+      color:#16332d;
+    }
+
+    .countdownItem span{
+      display:block;
+      font-size:11px;
+      color:var(--muted);
+      font-weight:700;
+    }
+
+    .cardShell{
+      perspective:1400px;
+      margin-bottom:18px;
+    }
+
+    .eidCard{
+      position:relative;
+      transform-style:preserve-3d;
+      transition:transform 1s cubic-bezier(.2,.8,.2,1);
+      min-height:340px;
+    }
+
+    .eidCard.open{
+      transform:rotateY(180deg);
+    }
+
+    .cardFace{
+      position:absolute;
+      width:100%;
+      backface-visibility:hidden;
+      border-radius:28px;
+      overflow:hidden;
+      box-shadow:var(--shadow);
+    }
+
+    .cardFront,.cardBack{
+      background:linear-gradient(145deg, rgba(255,255,255,.58), rgba(255,255,255,.20));
+      border:1px solid var(--border);
+      backdrop-filter:blur(16px);
+    }
+
+    .cardFront{
+      min-height:270px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:28px 18px;
+      cursor:pointer;
+      position:relative;
+      isolation:isolate;
+    }
+
+    .cardFront::before,.cardBack::before,.modalCard::before{
+      content:"";
+      position:absolute;
+      inset:-35%;
+      background:linear-gradient(120deg, transparent 35%, rgba(255,255,255,.18) 50%, transparent 65%);
+      transform:translateX(-100%) rotate(8deg);
+      animation:shineMove 5s linear infinite;
+      pointer-events:none;
+    }
+
+    @keyframes shineMove{
+      to{transform:translateX(100%) rotate(8deg)}
+    }
+
+    .cardBack{
+      transform:rotateY(180deg);
+      padding:15px;
+      position:relative;
+    }
+
+    .coverInner{
+      text-align:center;
+      position:relative;
+      z-index:1;
+    }
+
+    .coverInner .bigMoon{
+      font-size:60px;
+      margin-bottom:12px;
+      display:block;
+      animation:floatMoon 2.8s ease-in-out infinite alternate;
+    }
+
+    .coverInner h2{
+      font-size:27px;
+      margin-bottom:8px;
+    }
+
+    .coverInner p{
+      color:var(--muted);
+      line-height:1.65;
+      margin-bottom:16px;
+      font-size:14px;
+    }
+
+    .openBtn{
+      background:linear-gradient(135deg,var(--gold1),var(--gold2));
+      color:#10322b;
+      padding:12px 24px;
+      border:none;
+      border-radius:999px;
+      font-weight:900;
+      cursor:pointer;
+      box-shadow:0 14px 30px rgba(107,183,168,.18);
+    }
+
+    .toolsWrap{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:8px;
+      margin-bottom:12px;
+    }
+
+    .profile,.card{
+      background:linear-gradient(145deg, rgba(255,255,255,.58), rgba(255,255,255,.20));
+      border:1px solid var(--border);
+      border-radius:24px;
+      padding:16px;
+      backdrop-filter:blur(16px);
+      box-shadow:0 20px 60px rgba(32,78,70,.10);
+      position:relative;
+      overflow:hidden;
+    }
+
+    .profile{
+      margin-bottom:18px;
+      text-align:center;
+    }
+
+    .card::before{
+      content:"";
+      display:block;
+      height:3px;
+      width:128px;
+      margin:0 auto 16px;
+      border-radius:999px;
+      background:linear-gradient(90deg,var(--gold1),var(--gold3),var(--gold2));
+    }
+
+    .avatarWrap{
+      position:relative;
+      width:130px;
+      height:130px;
+      margin:0 auto 16px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+
+    .moonGlow{
+      position:absolute;
+      width:120px;
+      height:120px;
+      border-radius:50%;
+      background:
+        radial-gradient(circle at 35% 35%, #ffffff 0%, #f2fffb 28%, #cdebe3 58%, rgba(205,235,227,.18) 72%, rgba(205,235,227,0) 100%);
+      filter:blur(1px);
+      box-shadow:
+        0 0 20px rgba(143,211,199,.25),
+        0 0 45px rgba(107,183,168,.20),
+        0 0 80px rgba(107,183,168,.10);
+      z-index:0;
+      animation:moonPulse 3.2s ease-in-out infinite;
+    }
+
+    .moonGlow::before{
+      content:"";
+      position:absolute;
+      top:10px;
+      left:18px;
+      width:95px;
+      height:95px;
+      border-radius:50%;
+      background:rgba(223,244,238,.92);
+    }
+
+    .ring{
+      position:absolute;
+      inset:0;
+      border-radius:50%;
+      pointer-events:none;
+    }
+
+    .ring1{
+      border:2px solid rgba(107,183,168,.60);
+      box-shadow:
+        0 0 15px rgba(107,183,168,.22),
+        inset 0 0 10px rgba(255,255,255,.22);
+      animation:spinRing 10s linear infinite;
+    }
+
+    .ring2{
+      inset:7px;
+      border:2px dashed rgba(99,183,166,.45);
+      animation:spinRingReverse 14s linear infinite;
+    }
+
+    .avatar{
+      position:relative;
+      z-index:2;
+      width:102px;
+      height:102px;
+      border-radius:50%;
+      object-fit:cover;
+      background:#fff;
+      border:4px solid #f4fffc;
+      box-shadow:
+        0 0 0 4px rgba(107,183,168,.10),
+        0 0 26px rgba(107,183,168,.18),
+        0 15px 40px rgba(32,78,70,.14);
+      transition:transform .3s ease, box-shadow .3s ease;
+    }
+
+    .avatarWrap:hover .avatar{
+      transform:scale(1.05);
+      box-shadow:
+        0 0 0 5px rgba(107,183,168,.18),
+        0 0 38px rgba(107,183,168,.26),
+        0 20px 50px rgba(32,78,70,.18);
+    }
+
+    .avatarWrap:hover .moonGlow{
+      transform:scale(1.05);
+    }
+
+    @keyframes moonPulse{
+      0%,100%{
+        transform:scale(1) translateY(0);
+        opacity:.95;
+      }
+      50%{
+        transform:scale(1.06) translateY(-2px);
+        opacity:1;
+      }
+    }
+
+    @keyframes spinRing{
+      from{transform:rotate(0deg)}
+      to{transform:rotate(360deg)}
+    }
+
+    @keyframes spinRingReverse{
+      from{transform:rotate(360deg)}
+      to{transform:rotate(0deg)}
+    }
+
+    .profile h3{
+      font-size:22px;
+      margin-bottom:6px;
+    }
+
+    .profile p{
+      font-size:14px;
+      line-height:1.7;
+      color:var(--muted);
+    }
+
+    .editor{
+      display:none;
+      margin-bottom:16px;
+      background:rgba(255,255,255,.34);
+      border:1px solid var(--border);
+      border-radius:20px;
+      padding:16px;
+      text-align:left;
+    }
+
+    .editor h4{
+      margin-bottom:12px;
+      font-size:18px;
+    }
+
+    .editor label{
+      display:block;
+      margin-bottom:6px;
+      margin-top:10px;
+      font-weight:800;
+    }
+
+    .editor input,.editor textarea{
+      width:100%;
+      padding:14px 15px;
+      border-radius:16px;
+      border:1px solid var(--border);
+      background:rgba(255,255,255,.72);
+      color:var(--text);
+      font-size:15px;
+      outline:none;
+    }
+
+    .editor input::placeholder,.editor textarea::placeholder{
+      color:var(--muted);
+    }
+
+    .editor textarea{
+      min-height:100px;
+      resize:vertical;
+    }
+
+    .editor .grid{
+      display:grid;
+      grid-template-columns:1fr;
+      gap:12px;
+    }
+
+    .btnRow,.miniRow{
+      display:grid;
+      grid-template-columns:1fr;
+      gap:10px;
+      margin-top:16px;
+    }
+
+    button{
+      padding:12px 18px;
+      border:none;
+      border-radius:999px;
+      cursor:pointer;
+      font-weight:800;
+      transition:.22s ease;
+      font-size:15px;
+    }
+
+    button:hover{
+      transform:translateY(-2px) scale(1.015);
+    }
+
+    .btnGive{
+      background:linear-gradient(135deg,var(--gold1),var(--gold2));
+      color:#10322b;
+      box-shadow:0 12px 24px rgba(107,183,168,.18);
+    }
+
+    .btnTake{
+      background:linear-gradient(135deg,var(--pink1),var(--pink2));
+      color:#10322b;
+      box-shadow:0 12px 24px rgba(99,183,166,.16);
+    }
+
+    .btnGhost{
+      background:rgba(255,255,255,.38);
+      color:var(--text);
+      border:1px solid var(--border);
+    }
+
+    .actionTitle{
+      font-size:15px;
+      color:var(--soft);
+      font-weight:800;
+      margin-bottom:6px;
+    }
+
+    .duaBox{
+      margin-top:16px;
+      padding:14px;
+      border-radius:18px;
+      background:rgba(255,255,255,.34);
+      border:1px solid var(--border);
+      font-size:14px;
+      line-height:1.75;
+      color:var(--soft);
+    }
+
+    #salamiPanel{
+      display:none;
+      margin-top:16px;
+      background:var(--panel);
+      color:var(--panelText);
+      padding:16px;
+      border-radius:20px;
+      text-align:left;
+      box-shadow:0 14px 40px rgba(32,78,70,.12);
+      opacity:0;
+      transform:translateY(10px);
+      pointer-events:none;
+      transition:.28s ease;
+    }
+
+    #salamiPanel.show{
+      opacity:1;
+      transform:translateY(0);
+      pointer-events:auto;
+    }
+
+    #salamiPanel h4{
+      margin-bottom:10px;
+      font-size:19px;
+    }
+
+    #salamiPanel label{
+      display:block;
+      font-weight:800;
+      margin-top:10px;
+      margin-bottom:6px;
+    }
+
+    #bkashNum{
+      width:100%;
+      padding:12px 13px;
+      border-radius:14px;
+      border:1px solid #d9ebe6;
+      margin:6px 0 10px;
+      font-size:15px;
+      background:#fff;
+      color:#111;
+      outline:none;
+    }
+
+    #qrCard{
+      display:none;
+      margin-top:12px;
+      background:linear-gradient(180deg,#ffffff,#f4fffc);
+      border-radius:20px;
+      padding:16px;
+      box-shadow:0 12px 30px rgba(32,78,70,.10);
+      border:1px solid #dcefe9;
+      text-align:center;
+    }
+
+    #qrCardTitle{
+      font-size:19px;
+      font-weight:900;
+      color:#111;
+      margin-bottom:4px;
+    }
+
+    #qrCardSub{
+      font-size:13px;
+      color:#4e675f;
+      line-height:1.5;
+      margin-bottom:12px;
+    }
+
+    #qrBox img{
+      width:200px;
+      max-width:100%;
+      display:block;
+      margin:0 auto;
+      border-radius:16px;
+      padding:10px;
+      background:#fff;
+      box-shadow:0 8px 20px rgba(32,78,70,.08);
+    }
+
+    #qrText{
+      text-align:center;
+      margin-top:10px;
+      font-size:14px;
+      color:#333;
+      line-height:1.5;
+      font-weight:700;
+    }
+
+    .paymentTip,.small{
+      font-size:13px;
+      line-height:1.5;
+      margin-top:8px;
+      opacity:.92;
+    }
+
+    #qrLoading{
+      display:none;
+      text-align:center;
+      font-size:13px;
+      color:#666;
+      margin-top:8px;
+      font-weight:700;
+    }
+
+    .shareCard{
+      margin-top:14px;
+      border-radius:20px;
+      padding:16px;
+      background:
+        linear-gradient(135deg, rgba(255,255,255,.65), rgba(205,235,227,.42)),
+        linear-gradient(180deg,#effbf7,#dff4ee);
+      border:1px solid rgba(76,140,128,.16);
+      box-shadow:0 16px 36px rgba(32,78,70,.10);
+      color:#16332d;
+      text-align:left;
+    }
+
+    .shareCardHead{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:10px;
+      margin-bottom:12px;
+    }
+
+    .shareBadge{
+      padding:6px 10px;
+      border-radius:999px;
+      background:rgba(255,255,255,.52);
+      border:1px solid rgba(76,140,128,.12);
+      font-size:11px;
+      font-weight:800;
+      white-space:nowrap;
+    }
+
+    .shareName{
+      font-weight:900;
+      font-size:18px;
+      margin-bottom:5px;
+    }
+
+    .shareMsg{
+      font-size:14px;
+      color:rgba(22,51,45,.86);
+      line-height:1.65;
+      margin-bottom:12px;
+    }
+
+    .shareMeta{
+      display:grid;
+      grid-template-columns:1fr;
+      gap:8px;
+      font-size:13px;
+    }
+
+    .shareMetaItem{
+      padding:10px 12px;
+      border-radius:14px;
+      background:rgba(255,255,255,.48);
+      border:1px solid rgba(76,140,128,.10);
+    }
+
+    .footer{
+      margin-top:14px;
+      opacity:.84;
+      font-size:12px;
+      line-height:1.6;
+    }
+
+    .modal{
+      position:fixed;
+      inset:0;
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding:18px;
+      background:rgba(24,49,44,.24);
+      backdrop-filter:blur(8px);
+      z-index:10050;
+    }
+
+    .modal.show{
+      display:flex;
+      animation:fadeIn .25s ease;
+    }
+
+    @keyframes fadeIn{
+      from{opacity:0}
+      to{opacity:1}
+    }
+
+    .modalCard{
+      width:min(100%,390px);
+      border-radius:26px;
+      padding:20px;
+      background:linear-gradient(145deg,#f7fffc,#dff4ee);
+      border:1px solid rgba(76,140,128,.18);
+      box-shadow:0 30px 90px rgba(32,78,70,.18);
+      color:#16332d;
+      position:relative;
+      overflow:hidden;
+      transform:translateY(18px) scale(.96);
+      animation:modalPop .28s ease forwards;
+    }
+
+    @keyframes modalPop{
+      to{transform:translateY(0) scale(1)}
+    }
+
+    .modalTop{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:10px;
+      margin-bottom:12px;
+      position:relative;
+      z-index:1;
+    }
+
+    .modalTitle{
+      font-size:21px;
+      font-weight:900;
+      line-height:1.3;
+    }
+
+    .modalSub{
+      color:rgba(22,51,45,.74);
+      font-size:13px;
+      line-height:1.6;
+      margin-top:6px;
+    }
+
+    .modalClose{
+      width:38px;
+      height:38px;
+      border-radius:50%;
+      background:rgba(255,255,255,.56);
+      color:#16332d;
+      border:1px solid rgba(76,140,128,.12);
+      font-size:18px;
+      font-weight:900;
+      flex:0 0 auto;
+    }
+
+    .modalActions{
+      display:grid;
+      gap:10px;
+      margin-top:16px;
+      position:relative;
+      z-index:1;
+    }
+
+    @media (max-width:480px){
+      body{cursor:auto}
+      #goldCursor{display:none}
+      #main{padding-left:12px;padding-right:12px}
+      .title{font-size:22px}
+      .countdownWrap{gap:7px;max-width:100%}
+      .countdownItem{padding:9px 4px;border-radius:16px}
+      .countdownItem b{font-size:16px}
+      .countdownItem span{font-size:10px}
+      .shareCardHead{flex-direction:column}
+
+      .avatarWrap{
+        width:118px;
+        height:118px;
+      }
+
+      .moonGlow{
+        width:108px;
+        height:108px;
+      }
+
+      .moonGlow::before{
+        width:85px;
+        height:85px;
+        top:10px;
+        left:16px;
+      }
+
+      .avatar{
+        width:92px;
+        height:92px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="patternBg"></div>
+
+  <div class="bgGlow">
+    <span class="orb orb1"></span>
+    <span class="orb orb2"></span>
+    <span class="orb orb3"></span>
+  </div>
+
+  <div class="stars"></div>
+  <div class="moon"></div>
+  <div class="lantern lantern-left">🏮</div>
+  <div class="lantern lantern-right">🏮</div>
+  <div id="goldCursor"></div>
+
+  <div id="loading">
+    <h1 id="loadingTitle">🌙 ঈদ মোবারক 🌙</h1>
+    <p id="loadingSub">লোড হচ্ছে...</p>
+  </div>
+
+  <div id="toast"></div>
+  <canvas id="trailCanvas"></canvas>
+  <canvas id="confetti"></canvas>
+
+  <div class="modal" id="premiumModal">
+    <div class="modalCard">
+      <div class="modalTop">
+        <div>
+          <div class="modalTitle" id="modalTitle">✨ Premium Eid Salami</div>
+          <div class="modalSub" id="modalSub">সুন্দরভাবে শেয়ার করুন, QR দেখুন, অথবা bKash-এ পাঠান।</div>
+        </div>
+        <button class="modalClose" onclick="closeModal()">×</button>
+      </div>
+
+      <div class="modalActions">
+        <button class="btnGive" onclick="modalSendNow()" id="modalSendBtn">💸 সালামি পাঠান</button>
+        <button class="btnTake" onclick="modalShowQR()" id="modalQrBtn">🧧 QR দেখুন</button>
+        <button class="btnGhost" onclick="modalShare()" id="modalShareBtn">📤 WhatsApp Share</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="main">
+    <div class="topBar">
+      <button class="langBtn" onclick="toggleLanguage()" id="langToggle">EN</button>
+    </div>
+
+    <h1 class="title" id="typing"></h1>
+    <p class="subtitle" id="subtitleText"></p>
+
+    <div class="countdownLabel" id="countdownLabel"></div>
+    <div class="countdownWrap">
+      <div class="countdownItem"><b id="days">00</b><span id="labelDays">দিন</span></div>
+      <div class="countdownItem"><b id="hours">00</b><span id="labelHours">ঘন্টা</span></div>
+      <div class="countdownItem"><b id="minutes">00</b><span id="labelMinutes">মিনিট</span></div>
+      <div class="countdownItem"><b id="seconds">00</b><span id="labelSeconds">সেকেন্ড</span></div>
+    </div>
+
+    <div class="cardShell">
+      <div class="eidCard" id="eidCard">
+        <div class="cardFace cardFront" onclick="openEidCard()">
+          <div class="coverInner">
+            <span class="bigMoon">🌙</span>
+            <h2 id="coverTitle">ঈদের শুভেচ্ছা কার্ড</h2>
+            <p id="coverSub">ক্লিক করে কার্ড ওপেন করুন</p>
+            <button class="openBtn" id="openBtnText">Open Card</button>
+          </div>
+        </div>
+
+        <div class="cardFace cardBack">
+          <div class="toolsWrap">
+            <button class="toolBtn" onclick="requestEditorAccess()" id="editBtnText">✏️ Profile Edit</button>
+            <button class="toolBtn" onclick="closeEidCard()" id="backBtnText">↩️ Back</button>
+            <button class="themeBtn active">🌿 Soft</button>
+            <button class="themeBtn">✨ Mint</button>
+          </div>
+
+          <div class="profile">
+            <div class="avatarWrap">
+              <div class="moonGlow"></div>
+              <div class="ring ring1"></div>
+              <div class="ring ring2"></div>
+              <img class="avatar" id="avatarPreview" src="" alt="Profile" />
+            </div>
+            <h3 id="profileNameView"></h3>
+            <p id="profileMsgView"></p>
+          </div>
+
+          <div class="editor" id="editorBox">
+            <h4 id="editorTitle">⚙️ Custom Profile Editor</h4>
+
+            <label id="nameLabel">নাম</label>
+            <input id="profileNameInput" type="text" readonly />
+
+            <label id="msgLabel">মেসেজ</label>
+            <textarea id="profileMsgInput" placeholder="তোমার Eid message লিখো"></textarea>
+
+            <div class="grid">
+              <div>
+                <label id="photoLabel">Photo Upload</label>
+                <input id="profilePhotoInput" type="file" accept="image/*" />
+              </div>
+              <div>
+                <label id="bkashLabel">bKash Number</label>
+                <input id="profileBkashInput" type="text" placeholder="01XXXXXXXXX" />
+              </div>
+            </div>
+
+            <div class="btnRow">
+              <button class="btnGive" onclick="saveProfile()" id="saveProfileBtn">💾 Save Profile</button>
+              <button class="btnGhost" onclick="resetProfile()" id="resetProfileBtn">♻️ Reset</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="actionTitle" id="actionTitle">✨ Choose an action</div>
+
+            <div class="btnRow">
+              <button class="btnGive" onclick="openPremiumModal()" id="sendBtnText">💸 সালামি পাঠান</button>
+              <button class="btnTake" onclick="openPremiumModal()" id="showQrBtnText">🧧 QR দেখুন</button>
+              <button class="btnGhost" onclick="openPremiumModal()" id="shareBtnText">📤 WhatsApp এ শেয়ার</button>
+            </div>
+
+            <div class="duaBox" id="duaText"></div>
+
+            <div class="shareCard" id="shareCard">
+              <div class="shareCardHead">
+                <div>
+                  <div class="shareName" id="shareCardName">Md. Mazadul Islam Rezon</div>
+                  <div class="shareMsg" id="shareCardMsg">ঈদের শুভেচ্ছা! ভালোবাসা, দোয়া আর হাসিমুখের সাথে ছোট্ট একটা সালামি পাঠাতে পারেন 🧧</div>
+                </div>
+                <div class="shareBadge">EID CARD</div>
+              </div>
+
+              <div class="shareMeta">
+                <div class="shareMetaItem" id="shareBkashLine">📱 bKash: 01908236471</div>
+              </div>
+
+              <div class="btnRow" style="margin-top:14px">
+                <button class="btnGhost" onclick="downloadSharePoster()" id="downloadPosterBtn">⬇️ Download Share Poster</button>
+              </div>
+            </div>
+
+            <div id="salamiPanel">
+              <h4 id="panelTitle">✅ bKash Send Money</h4>
+
+              <label for="bkashNum" id="bkashNumLabel">bKash নম্বর</label>
+              <input id="bkashNum" value="" readonly />
+
+              <div class="miniRow">
+                <button class="btnGive" onclick="copyAll()" id="copyAllBtn">Copy Number</button>
+                <button class="btnGhost" onclick="copyNum()" id="copyNumBtn">Copy Number</button>
+                <button class="btnTake" onclick="shareWhatsApp()" id="shareMiniBtn">WhatsApp Share</button>
+                <button class="btnGhost" onclick="exportQrCardPng()" id="downloadQrBtn">⬇️ Export QR PNG</button>
+              </div>
+
+              <div id="qrCard">
+                <div id="qrCardTitle">Eid Salami</div>
+                <div id="qrCardSub"></div>
+                <div id="qrLoading"></div>
+                <div id="qrBox">
+                  <img id="qrImg" alt="QR Code" crossorigin="anonymous" />
+                </div>
+                <div id="qrText"></div>
+                <div class="small paymentTip" id="paymentTipText"></div>
+              </div>
+
+              <div class="small" id="secureTipText"></div>
+            </div>
+          </div>
+
+          <div class="footer">
+            Made with 💛 for Eid • <span id="footerName"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const FIXED_NAME = "Md. Mazadul Islam Rezon";
+    const EDIT_PASSWORD = "rezon73966";
+
+    const DEFAULT_PROFILE = {
+      name: FIXED_NAME,
+      message: "ঈদের শুভেচ্ছা! ভালোবাসা, দোয়া আর হাসিমুখের সাথে ছোট্ট একটা সালামি পাঠাতে পারেন 🧧",
+      image: "./profile.jpeg",
+      bkash: "01908236471",
+      lang: "bn"
+    };
+
+    const EID_DATES = [
+      { name_bn: "ঈদুল ফিতর", name_en: "Eid al-Fitr", date: "2026-03-20T00:00:00" },
+      { name_bn: "ঈদুল আযহা", name_en: "Eid al-Adha", date: "2026-05-27T00:00:00" },
+      { name_bn: "ঈদুল ফিতর", name_en: "Eid al-Fitr", date: "2027-03-10T00:00:00" },
+      { name_bn: "ঈদুল আযহা", name_en: "Eid al-Adha", date: "2027-05-17T00:00:00" }
+    ];
+
+    const I18N = {
+      bn: {
+        loadingTitle: "🌙 ঈদ মোবারক 🌙",
+        loadingSub: "লোড হচ্ছে...",
+        title: "🌙 ঈদ মোবারক, ভালোবাসার সালামি পাঠান",
+        subtitle: "হালকা soothing color-এ ঈদের সুন্দর সালামি কার্ড 💚",
+        countdownLabelPrefix: "পরবর্তী",
+        todayEid: "🌙 আজ ঈদ!",
+        coverTitle: "ঈদের শুভেচ্ছা কার্ড",
+        coverSub: "ক্লিক করে কার্ড ওপেন করুন",
+        openBtn: "Open Card",
+        editBtn: "✏️ Profile Edit",
+        backBtn: "↩️ Back",
+        editorTitle: "⚙️ Custom Profile Editor",
+        nameLabel: "নাম",
+        msgLabel: "মেসেজ",
+        msgPlaceholder: "তোমার Eid message লিখো",
+        photoLabel: "Photo Upload",
+        bkashLabel: "bKash Number",
+        bkashPlaceholder: "01XXXXXXXXX",
+        saveProfileBtn: "💾 Save Profile",
+        resetProfileBtn: "♻️ Reset",
+        sendBtn: "💸 সালামি পাঠান",
+        showQrBtn: "🧧 QR দেখুন",
+        shareBtn: "📤 WhatsApp এ শেয়ার",
+        actionTitle: "✨ পছন্দের অপশন সিলেক্ট করুন",
+        days: "দিন",
+        hours: "ঘন্টা",
+        minutes: "মিনিট",
+        seconds: "সেকেন্ড",
+        panelTitle: "✅ bKash Send Money",
+        bkashNumLabel: "bKash নম্বর",
+        copyAllBtn: "Copy Number",
+        copyNumBtn: "Copy Number",
+        shareMiniBtn: "WhatsApp Share",
+        downloadQrBtn: "⬇️ Export QR PNG",
+        downloadPosterBtn: "⬇️ Download Share Poster",
+        paymentTip: "Scan করুন অথবা নম্বর কপি করে bKash অ্যাপে গিয়ে Send Money করুন ✅",
+        secureTip: "নিরাপদভাবে bKash অ্যাপে গিয়ে Send Money অপশন ব্যবহার করুন।",
+        qrNoAmount: "Scan করে নম্বর নিন ✅",
+        qrLoading: "QR তৈরি হচ্ছে...",
+        duaDefault: "🤲 “আপনার দেওয়া ছোট্ট সালামিও আমার জন্য অনেক বড় আনন্দ।”",
+        duaNoPay: "🤲 “সালামি না দিলেও ঈদের দোয়া রইলো 🌙”",
+        toastOpened: "🌙 Eid card opened",
+        toastSaved: "✅ Profile save হয়েছে",
+        toastReset: "♻️ Profile reset হয়েছে",
+        toastCopiedNum: "✅ bKash নম্বর কপি হয়েছে",
+        toastCopiedAll: "✅ Number কপি হয়েছে",
+        toastThanks: "💛 সালামি পাঠানোর জন্য ধন্যবাদ",
+        toastQrShown: "🧧 QR এবং bKash নম্বর দেখানো হয়েছে",
+        toastExportDone: "⬇️ QR PNG export হয়েছে",
+        toastPosterDone: "🖼️ Share poster download হয়েছে",
+        toastExportFirst: "আগে QR generate করুন",
+        toastInvalidBkash: "সঠিক bKash নম্বর দিন",
+        toastWrongPassword: "❌ ভুল পাসওয়ার্ড",
+        editorPassPrompt: "প্রোফাইল এডিট করতে পাসওয়ার্ড দিন:",
+        savePassPrompt: "পরিবর্তন সেভ করতে পাসওয়ার্ড দিন:",
+        resetPassPrompt: "রিসেট করতে পাসওয়ার্ড দিন:",
+        qrCardTitle: "Eid Salami",
+        qrCardSub: "{name} • bKash: {bkash}",
+        shareNoAmount: "🌙 ঈদ মোবারক!\n\n{message}\n\nbKash নম্বর:\n{bkash}\n\n{url}",
+        langToggle: "EN",
+        modalTitle: "✨ Premium Eid Salami",
+        modalSub: "সুন্দরভাবে শেয়ার করুন, QR দেখুন, অথবা bKash-এ পাঠান।"
+      },
+      en: {
+        loadingTitle: "🌙 Eid Mubarak 🌙",
+        loadingSub: "Loading...",
+        title: "🌙 Eid Mubarak, send your love with Salami",
+        subtitle: "A soothing soft-color Eid salami experience 💚",
+        countdownLabelPrefix: "Next",
+        todayEid: "🌙 Today is Eid!",
+        coverTitle: "Eid Greeting Card",
+        coverSub: "Click to open the card",
+        openBtn: "Open Card",
+        editBtn: "✏️ Profile Edit",
+        backBtn: "↩️ Back",
+        editorTitle: "⚙️ Custom Profile Editor",
+        nameLabel: "Name",
+        msgLabel: "Message",
+        msgPlaceholder: "Write your Eid message",
+        photoLabel: "Photo Upload",
+        bkashLabel: "bKash Number",
+        bkashPlaceholder: "01XXXXXXXXX",
+        saveProfileBtn: "💾 Save Profile",
+        resetProfileBtn: "♻️ Reset",
+        sendBtn: "💸 Send Salami",
+        showQrBtn: "🧧 Show QR",
+        shareBtn: "📤 Share on WhatsApp",
+        actionTitle: "✨ Choose an action",
+        days: "Days",
+        hours: "Hours",
+        minutes: "Minutes",
+        seconds: "Seconds",
+        panelTitle: "✅ bKash Send Money",
+        bkashNumLabel: "bKash Number",
+        copyAllBtn: "Copy Number",
+        copyNumBtn: "Copy Number",
+        shareMiniBtn: "WhatsApp Share",
+        downloadQrBtn: "⬇️ Export QR PNG",
+        downloadPosterBtn: "⬇️ Download Share Poster",
+        paymentTip: "Scan or copy the number and use bKash Send Money ✅",
+        secureTip: "Use the official bKash app and Send Money option safely.",
+        qrNoAmount: "Scan to get the number ✅",
+        qrLoading: "Generating QR...",
+        duaDefault: "🤲 “Even your small salami means a lot to me.”",
+        duaNoPay: "🤲 “Even if you do not send salami, Eid wishes for you 🌙”",
+        toastOpened: "🌙 Eid card opened",
+        toastSaved: "✅ Profile saved",
+        toastReset: "♻️ Profile reset",
+        toastCopiedNum: "✅ bKash number copied",
+        toastCopiedAll: "✅ Number copied",
+        toastThanks: "💛 Thanks for your salami",
+        toastQrShown: "🧧 QR and bKash number shown",
+        toastExportDone: "⬇️ QR PNG exported",
+        toastPosterDone: "🖼️ Share poster downloaded",
+        toastExportFirst: "Generate the QR first",
+        toastInvalidBkash: "Enter a valid bKash number",
+        toastWrongPassword: "❌ Wrong password",
+        editorPassPrompt: "Enter password to edit profile:",
+        savePassPrompt: "Enter password to save changes:",
+        resetPassPrompt: "Enter password to reset profile:",
+        qrCardTitle: "Eid Salami",
+        qrCardSub: "{name} • bKash: {bkash}",
+        shareNoAmount: "🌙 Eid Mubarak!\n\n{message}\n\nbKash number:\n{bkash}\n\n{url}",
+        langToggle: "বাংলা",
+        modalTitle: "✨ Premium Eid Salami",
+        modalSub: "Share beautifully, show QR, or send through bKash."
+      }
+    };
+
+    let profile = JSON.parse(localStorage.getItem("eid_profile_v4")) || DEFAULT_PROFILE;
+    profile.name = FIXED_NAME;
+
+    const duas = [
+      "আল্লাহ আপনার রিজিক বাড়িয়ে দিন 🤲",
+      "আপনার ঈদ হোক আনন্দময় 🌙",
+      "আল্লাহ আপনাকে ও পরিবারকে হেফাজত করুন 💖",
+      "আল্লাহ আপনার নেক আমল কবুল করুন 🌿",
+      "ঈদের খুশি আপনার ঘরে ঘরে ছড়িয়ে পড়ুক ✨"
+    ];
+
+    function t(key){
+      return I18N[profile.lang || "bn"][key];
+    }
+
+    function formatText(template, data = {}){
+      return template.replace(/\{(\w+)\}/g, (_, k) => data[k] ?? "");
+    }
+
+    function showToast(msg){
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toast.classList.remove("show"), 2200);
+    }
+
+    function randomDua(){
+      return duas[Math.floor(Math.random() * duas.length)];
+    }
+
+    function isValidBkashNumber(num){
+      return /^01\d{9}$/.test(num);
+    }
+
+    function saveProfileToStorage(){
+      profile.name = FIXED_NAME;
+      localStorage.setItem("eid_profile_v4", JSON.stringify(profile));
+    }
+
+    function saveProfileSilent(){
+      const msg = document.getElementById("profileMsgInput").value.trim() || DEFAULT_PROFILE.message;
+      const rawBkash = document.getElementById("profileBkashInput").value.trim();
+      const bkash = rawBkash || DEFAULT_PROFILE.bkash;
+
+      profile = { ...profile, name: FIXED_NAME, message: msg, bkash };
+      saveProfileToStorage();
+      applyProfileViewOnly();
+      updateShareCard();
+    }
+
+    function applyLanguage(){
+      document.documentElement.lang = profile.lang;
+      document.getElementById("loadingTitle").textContent = t("loadingTitle");
+      document.getElementById("loadingSub").textContent = t("loadingSub");
+      document.getElementById("subtitleText").textContent = t("subtitle");
+      document.getElementById("coverTitle").textContent = t("coverTitle");
+      document.getElementById("coverSub").textContent = t("coverSub");
+      document.getElementById("openBtnText").textContent = t("openBtn");
+      document.getElementById("editBtnText").textContent = t("editBtn");
+      document.getElementById("backBtnText").textContent = t("backBtn");
+      document.getElementById("editorTitle").textContent = t("editorTitle");
+      document.getElementById("nameLabel").textContent = t("nameLabel");
+      document.getElementById("msgLabel").textContent = t("msgLabel");
+      document.getElementById("photoLabel").textContent = t("photoLabel");
+      document.getElementById("bkashLabel").textContent = t("bkashLabel");
+      document.getElementById("saveProfileBtn").textContent = t("saveProfileBtn");
+      document.getElementById("resetProfileBtn").textContent = t("resetProfileBtn");
+      document.getElementById("sendBtnText").textContent = t("sendBtn");
+      document.getElementById("showQrBtnText").textContent = t("showQrBtn");
+      document.getElementById("shareBtnText").textContent = t("shareBtn");
+      document.getElementById("actionTitle").textContent = t("actionTitle");
+      document.getElementById("labelDays").textContent = t("days");
+      document.getElementById("labelHours").textContent = t("hours");
+      document.getElementById("labelMinutes").textContent = t("minutes");
+      document.getElementById("labelSeconds").textContent = t("seconds");
+      document.getElementById("panelTitle").textContent = t("panelTitle");
+      document.getElementById("bkashNumLabel").textContent = t("bkashNumLabel");
+      document.getElementById("copyAllBtn").textContent = t("copyAllBtn");
+      document.getElementById("copyNumBtn").textContent = t("copyNumBtn");
+      document.getElementById("shareMiniBtn").textContent = t("shareMiniBtn");
+      document.getElementById("downloadQrBtn").textContent = t("downloadQrBtn");
+      document.getElementById("downloadPosterBtn").textContent = t("downloadPosterBtn");
+      document.getElementById("paymentTipText").textContent = t("paymentTip");
+      document.getElementById("secureTipText").textContent = t("secureTip");
+      document.getElementById("langToggle").textContent = t("langToggle");
+      document.getElementById("profileMsgInput").placeholder = t("msgPlaceholder");
+      document.getElementById("profileBkashInput").placeholder = t("bkashPlaceholder");
+      document.getElementById("duaText").innerHTML = t("duaDefault");
+      document.getElementById("qrCardTitle").textContent = t("qrCardTitle");
+      document.getElementById("qrLoading").textContent = t("qrLoading");
+      document.getElementById("modalTitle").textContent = t("modalTitle");
+      document.getElementById("modalSub").textContent = t("modalSub");
+      document.getElementById("modalSendBtn").textContent = t("sendBtn");
+      document.getElementById("modalQrBtn").textContent = t("showQrBtn");
+      document.getElementById("modalShareBtn").textContent = t("shareBtn");
+      updateCountdown();
+      updateShareCard();
+      startTyping();
+    }
+
+    function toggleLanguage(){
+      profile.lang = profile.lang === "bn" ? "en" : "bn";
+      saveProfileToStorage();
+      applyLanguage();
+      buildQR();
+    }
+
+    function applyProfileViewOnly(){
+      profile.name = FIXED_NAME;
+      document.getElementById("profileNameView").textContent = profile.name;
+      document.getElementById("profileMsgView").textContent = profile.message;
+      document.getElementById("avatarPreview").src = profile.image;
+      document.getElementById("bkashNum").value = profile.bkash;
+      document.getElementById("footerName").textContent = profile.name;
+    }
+
+    function applyProfile(){
+      applyProfileViewOnly();
+      document.getElementById("profileNameInput").value = FIXED_NAME;
+      document.getElementById("profileMsgInput").value = profile.message;
+      document.getElementById("profileBkashInput").value = profile.bkash;
+      applyLanguage();
+    }
+
+    function requestEditorAccess(){
+      const pass = prompt(t("editorPassPrompt"));
+      if(pass === null) return;
+
+      if(pass === EDIT_PASSWORD){
+        toggleEditor();
+      } else {
+        showToast(t("toastWrongPassword"));
+      }
+    }
+
+    function verifyPassword(promptText){
+      const pass = prompt(promptText);
+      if(pass === null) return false;
+
+      if(pass !== EDIT_PASSWORD){
+        showToast(t("toastWrongPassword"));
+        return false;
+      }
+
+      return true;
+    }
+
+    function saveProfile(){
+      if(!verifyPassword(t("savePassPrompt"))) return;
+
+      const msg = document.getElementById("profileMsgInput").value.trim() || DEFAULT_PROFILE.message;
+      const bkash = document.getElementById("profileBkashInput").value.trim() || DEFAULT_PROFILE.bkash;
+
+      if(!isValidBkashNumber(bkash)){
+        showToast(t("toastInvalidBkash"));
+        return;
+      }
+
+      profile = { ...profile, name: FIXED_NAME, message: msg, bkash };
+      saveProfileToStorage();
+      applyProfile();
+      showToast(t("toastSaved"));
+      buildQR();
+      updateShareCard();
+    }
+
+    function resetProfile(){
+      if(!verifyPassword(t("resetPassPrompt"))) return;
+
+      profile = { ...DEFAULT_PROFILE, lang: profile.lang, name: FIXED_NAME };
+      saveProfileToStorage();
+      applyProfile();
+      document.getElementById("profilePhotoInput").value = "";
+      showToast(t("toastReset"));
+      buildQR();
+      updateShareCard();
+    }
+
+    function toggleEditor(){
+      const box = document.getElementById("editorBox");
+      box.style.display = box.style.display === "block" ? "none" : "block";
+    }
+
+    function updateShareCard(){
+      document.getElementById("shareCardName").textContent = profile.name;
+      document.getElementById("shareCardMsg").textContent = profile.message;
+      document.getElementById("shareBkashLine").textContent = `📱 bKash: ${profile.bkash}`;
+    }
+
+    function buildQR(){
+      const qrTextValue = `bKash: ${profile.bkash}`;
+      const url = "https://api.qrserver.com/v1/create-qr-code/?size=500x500&data=" + encodeURIComponent(qrTextValue);
+
+      const qrImg = document.getElementById("qrImg");
+      const qrLoading = document.getElementById("qrLoading");
+      const qrCard = document.getElementById("qrCard");
+
+      qrCard.style.display = "block";
+      qrLoading.style.display = "block";
+      qrImg.style.opacity = ".35";
+
+      qrImg.onload = function(){
+        qrLoading.style.display = "none";
+        qrImg.style.opacity = "1";
+      };
+
+      qrImg.onerror = function(){
+        qrLoading.style.display = "none";
+        qrImg.style.opacity = "1";
+      };
+
+      qrImg.src = url;
+      document.getElementById("qrText").textContent = t("qrNoAmount");
+      document.getElementById("qrCardSub").textContent = formatText(t("qrCardSub"), {
+        name: profile.name,
+        bkash: profile.bkash
+      });
+    }
+
+    function flashButtonText(id, text, original){
+      const btn = document.getElementById(id);
+      btn.textContent = text;
+      clearTimeout(flashButtonText._timerMap?.[id]);
+      flashButtonText._timerMap = flashButtonText._timerMap || {};
+      flashButtonText._timerMap[id] = setTimeout(() => {
+        btn.textContent = original;
+      }, 1500);
+    }
+
+    function openPanel(){
+      const panel = document.getElementById("salamiPanel");
+      panel.style.display = "block";
+      requestAnimationFrame(() => panel.classList.add("show"));
+      buildQR();
+    }
+
+    function giveSalami(){
+      confettiBurst();
+      openPanel();
+      document.getElementById("duaText").innerHTML = `🤲 “${profile.lang === "bn" ? randomDua() : "May Allah bless you abundantly 🤲"}”`;
+      showToast(t("toastThanks"));
+      const start = Date.now();
+      window.location.href = "bkash://";
+      setTimeout(() => {
+        if(Date.now() - start < 2000){
+          document.getElementById("salamiPanel").scrollIntoView({ behavior:"smooth", block:"center" });
+        }
+      }, 850);
+    }
+
+    function showSalami(){
+      confettiBurst();
+      openPanel();
+      document.getElementById("duaText").innerHTML = t("duaNoPay");
+      showToast(t("toastQrShown"));
+    }
+
+    function openPremiumModal(){
+      document.getElementById("premiumModal").classList.add("show");
+    }
+
+    function closeModal(){
+      document.getElementById("premiumModal").classList.remove("show");
+    }
+
+    function modalSendNow(){
+      closeModal();
+      giveSalami();
+    }
+
+    function modalShowQR(){
+      closeModal();
+      showSalami();
+    }
+
+    function modalShare(){
+      closeModal();
+      shareWhatsApp();
+    }
+
+    function copyNum(){
+      navigator.clipboard.writeText(profile.bkash).then(() => {
+        showToast(t("toastCopiedNum"));
+        flashButtonText("copyNumBtn", "Copied ✓", t("copyNumBtn"));
+      }).catch(() => {
+        const el = document.getElementById("bkashNum");
+        el.select();
+        document.execCommand("copy");
+        showToast(t("toastCopiedNum"));
+        flashButtonText("copyNumBtn", "Copied ✓", t("copyNumBtn"));
+      });
+    }
+
+    function copyAll(){
+      const text = `bKash Send Money\nNumber: ${profile.bkash}`;
+      navigator.clipboard.writeText(text).then(() => {
+        showToast(t("toastCopiedAll"));
+        flashButtonText("copyAllBtn", "Copied ✓", t("copyAllBtn"));
+      }).catch(() => copyNum());
+    }
+
+    function buildShareableLink(){
+      const params = new URLSearchParams();
+      params.set("name", FIXED_NAME);
+      params.set("message", profile.message);
+      params.set("bkash", profile.bkash);
+      params.set("lang", profile.lang || "bn");
+      return `${location.origin}${location.pathname}?${params.toString()}`;
+    }
+
+    function shareWhatsApp(){
+      const url = buildShareableLink();
+      const msg = formatText(t("shareNoAmount"), {
+        message: profile.message,
+        bkash: profile.bkash,
+        url
+      });
+      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+
+    function openEidCard(){
+      document.getElementById("eidCard").classList.add("open");
+      confettiBurst();
+      showToast(t("toastOpened"));
+    }
+
+    function closeEidCard(){
+      document.getElementById("eidCard").classList.remove("open");
+    }
+
+    function getNextEid(){
+      const now = new Date();
+      for(const eid of EID_DATES){
+        const d = new Date(eid.date);
+        if(d > now) return eid;
+      }
+      return null;
+    }
+
+    function updateCountdown(){
+      const now = new Date();
+      const nextEid = getNextEid();
+
+      if(!nextEid){
+        document.getElementById("days").textContent = "00";
+        document.getElementById("hours").textContent = "00";
+        document.getElementById("minutes").textContent = "00";
+        document.getElementById("seconds").textContent = "00";
+        document.getElementById("countdownLabel").textContent = t("todayEid");
+        return;
+      }
+
+      const target = new Date(nextEid.date);
+      const diff = Math.max(0, target - now);
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      document.getElementById("days").textContent = String(days).padStart(2, "0");
+      document.getElementById("hours").textContent = String(hours).padStart(2, "0");
+      document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
+      document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
+
+      const eidName = profile.lang === "bn" ? nextEid.name_bn : nextEid.name_en;
+      document.getElementById("countdownLabel").innerHTML = `✨ ${t("countdownLabelPrefix")} ${eidName}`;
+    }
+
+    function startTyping(){
+      const text = t("title");
+      const el = document.getElementById("typing");
+      el.textContent = "";
+      let i = 0;
+      clearTimeout(startTyping._timer);
+      function type(){
+        if(i < text.length){
+          el.textContent += text.charAt(i++);
+          startTyping._timer = setTimeout(type, 24);
+        }
+      }
+      type();
+    }
+
+    function applyProfileFromURL(){
+      const params = new URLSearchParams(location.search);
+      const message = params.get("message");
+      const bkash = params.get("bkash");
+      const lang = params.get("lang");
+
+      profile.name = FIXED_NAME;
+      if(message) profile.message = message;
+      if(bkash && isValidBkashNumber(bkash)) profile.bkash = bkash;
+      if(lang && ["bn","en"].includes(lang)) profile.lang = lang;
+    }
+
+    function attachAutoSave(){
+      ["profileMsgInput","profileBkashInput"].forEach(id => {
+        document.getElementById(id).addEventListener("input", () => {
+          saveProfileSilent();
+          buildQR();
+        });
+      });
+    }
+
+    document.getElementById("avatarPreview").onerror = function(){
+      this.src = "https://cdn-icons-png.flaticon.com/512/847/847969.png";
+    };
+
+    document.getElementById("profilePhotoInput").addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if(!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(evt){
+        const img = new Image();
+        img.onload = function(){
+          const size = 300;
+          const canvas = document.createElement("canvas");
+          const ctx = canvas.getContext("2d");
+          canvas.width = size;
+          canvas.height = size;
+
+          const srcW = img.width;
+          const srcH = img.height;
+          const minSide = Math.min(srcW, srcH);
+          const sx = (srcW - minSide) / 2;
+          const sy = (srcH - minSide) / 2;
+
+          ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+          profile.image = canvas.toDataURL("image/jpeg", 0.9);
+          saveProfileToStorage();
+          document.getElementById("avatarPreview").src = profile.image;
+        };
+        img.src = evt.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    async function exportQrCardPng(){
+      const qrImg = document.getElementById("qrImg");
+      if(!qrImg.src){
+        showToast(t("toastExportFirst"));
+        return;
+      }
+
+      const canvas = document.createElement("canvas");
+      canvas.width = 900;
+      canvas.height = 1200;
+      const ctx = canvas.getContext("2d");
+
+      const bg = ctx.createLinearGradient(0, 0, 0, canvas.height);
+      bg.addColorStop(0, "#ffffff");
+      bg.addColorStop(1, "#eaf8f4");
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.fillStyle = "#111";
+      ctx.font = "bold 42px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(document.getElementById("qrCardTitle").textContent, canvas.width / 2, 90);
+
+      ctx.fillStyle = "#4e675f";
+      ctx.font = "24px sans-serif";
+      ctx.fillText(document.getElementById("qrCardSub").textContent, canvas.width / 2, 135);
+
+      ctx.fillStyle = "#fff";
+      roundRect(ctx, 180, 190, 540, 540, 26, true);
+
+      const img = new Image();
+      img.crossOrigin = "anonymous";
+      img.onload = function(){
+        ctx.drawImage(img, 205, 215, 490, 490);
+
+        ctx.fillStyle = "#111";
+        ctx.font = "bold 30px sans-serif";
+        wrapText(ctx, document.getElementById("qrText").textContent, canvas.width / 2, 800, 700, 40);
+
+        ctx.fillStyle = "#666";
+        ctx.font = "22px sans-serif";
+        wrapText(ctx, document.getElementById("paymentTipText").textContent, canvas.width / 2, 900, 700, 34);
+
+        ctx.fillStyle = "#7b948d";
+        ctx.font = "20px sans-serif";
+        ctx.fillText(profile.name, canvas.width / 2, 1080);
+
+        const a = document.createElement("a");
+        a.href = canvas.toDataURL("image/png");
+        a.download = "eid-salami-qr-card.png";
+        a.click();
+        showToast(t("toastExportDone"));
+      };
+      img.src = qrImg.src;
+    }
+
+    async function downloadSharePoster(){
+      const canvas = document.createElement("canvas");
+      canvas.width = 1080;
+      canvas.height = 1350;
+      const ctx = canvas.getContext("2d");
+
+      const bg = ctx.createLinearGradient(0, 0, 0, canvas.height);
+      bg.addColorStop(0, "#f7fffc");
+      bg.addColorStop(.35, "#dff4ee");
+      bg.addColorStop(1, "#b8ddd5");
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      for(let i=0;i<90;i++){
+        const x = Math.random() * canvas.width;
+        const y = Math.random() * canvas.height;
+        const r = Math.random() * 2.2 + .4;
+        ctx.beginPath();
+        ctx.fillStyle = "rgba(255,255,255,.7)";
+        ctx.arc(x, y, r, 0, Math.PI*2);
+        ctx.fill();
+      }
+
+      const cardX = 90;
+      const cardY = 120;
+      const cardW = 900;
+      const cardH = 1080;
+
+      const cardGrad = ctx.createLinearGradient(cardX, cardY, cardX, cardY + cardH);
+      cardGrad.addColorStop(0, "rgba(255,255,255,.56)");
+      cardGrad.addColorStop(1, "rgba(255,255,255,.22)");
+      ctx.fillStyle = cardGrad;
+      roundRect(ctx, cardX, cardY, cardW, cardH, 34, true);
+
+      ctx.strokeStyle = "rgba(76,140,128,.20)";
+      ctx.lineWidth = 2;
+      roundRectStroke(ctx, cardX, cardY, cardW, cardH, 34);
+
+      ctx.fillStyle = "#2f6b61";
+      ctx.font = "bold 54px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(profile.lang === "bn" ? "🌙 ঈদ মোবারক 🌙" : "🌙 Eid Mubarak 🌙", canvas.width / 2, 220);
+
+      ctx.fillStyle = "#16332d";
+      ctx.font = "bold 46px sans-serif";
+      ctx.fillText(profile.name, canvas.width / 2, 320);
+
+      const avatar = new Image();
+      avatar.src = profile.image;
+
+      avatar.onload = () => {
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(canvas.width / 2, 450, 90, 0, Math.PI * 2);
+        ctx.closePath();
+        ctx.clip();
+        ctx.drawImage(avatar, canvas.width / 2 - 90, 360, 180, 180);
+        ctx.restore();
+
+        ctx.strokeStyle = "rgba(107,183,168,.8)";
+        ctx.lineWidth = 6;
+        ctx.beginPath();
+        ctx.arc(canvas.width / 2, 450, 96, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.fillStyle = "#21463f";
+        ctx.font = "30px sans-serif";
+        wrapText(ctx, profile.message, canvas.width / 2, 620, 700, 46);
+
+        ctx.fillStyle = "#2f6b61";
+        ctx.font = "bold 34px sans-serif";
+        ctx.fillText(`bKash: ${profile.bkash}`, canvas.width / 2, 830);
+
+        const qr = new Image();
+        qr.crossOrigin = "anonymous";
+        qr.src = "https://api.qrserver.com/v1/create-qr-code/?size=500x500&data=" + encodeURIComponent(`bKash: ${profile.bkash}`);
+
+        qr.onload = () => {
+          ctx.fillStyle = "#fff";
+          roundRect(ctx, 390, 950, 300, 300, 28, true);
+          ctx.drawImage(qr, 410, 970, 260, 260);
+
+          ctx.fillStyle = "#4e675f";
+          ctx.font = "24px sans-serif";
+          ctx.fillText("Made with love for Eid ✨", canvas.width / 2, 1290);
+
+          const a = document.createElement("a");
+          a.href = canvas.toDataURL("image/png");
+          a.download = "eid-salami-share-poster.png";
+          a.click();
+          showToast(t("toastPosterDone"));
+        };
+
+        qr.onerror = () => {
+          const a = document.createElement("a");
+          a.href = canvas.toDataURL("image/png");
+          a.download = "eid-salami-share-poster.png";
+          a.click();
+          showToast(t("toastPosterDone"));
+        };
+      };
+
+      avatar.onerror = () => {
+        showToast("Image load failed");
+      };
+    }
+
+    function roundRect(ctx, x, y, width, height, radius, fill){
+      ctx.beginPath();
+      ctx.moveTo(x + radius, y);
+      ctx.lineTo(x + width - radius, y);
+      ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+      ctx.lineTo(x + width, y + height - radius);
+      ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+      ctx.lineTo(x + radius, y + height);
+      ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+      ctx.lineTo(x, y + radius);
+      ctx.quadraticCurveTo(x, y, x + radius, y);
+      ctx.closePath();
+      if(fill) ctx.fill();
+    }
+
+    function roundRectStroke(ctx, x, y, width, height, radius){
+      ctx.beginPath();
+      ctx.moveTo(x + radius, y);
+      ctx.lineTo(x + width - radius, y);
+      ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+      ctx.lineTo(x + width, y + height - radius);
+      ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+      ctx.lineTo(x + radius, y + height);
+      ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+      ctx.lineTo(x, y + radius);
+      ctx.quadraticCurveTo(x, y, x + radius, y);
+      ctx.closePath();
+      ctx.stroke();
+    }
+
+    function wrapText(ctx, text, x, y, maxWidth, lineHeight){
+      const words = text.split(" ");
+      let line = "";
+      let yy = y;
+      for(let n = 0; n < words.length; n++){
+        const testLine = line + words[n] + " ";
+        const testWidth = ctx.measureText(testLine).width;
+        if(testWidth > maxWidth && n > 0){
+          ctx.fillText(line.trim(), x, yy);
+          line = words[n] + " ";
+          yy += lineHeight;
+        } else {
+          line = testLine;
+        }
+      }
+      ctx.fillText(line.trim(), x, yy);
+    }
+
+    const confettiCanvas = document.getElementById("confetti");
+    const confettiCtx = confettiCanvas.getContext("2d");
+    const trailCanvas = document.getElementById("trailCanvas");
+    const trailCtx = trailCanvas.getContext("2d");
+
+    function resizeCanvas(){
+      confettiCanvas.width = innerWidth;
+      confettiCanvas.height = innerHeight;
+      trailCanvas.width = innerWidth;
+      trailCanvas.height = innerHeight;
+    }
+    resizeCanvas();
+    addEventListener("resize", resizeCanvas);
+
+    function confettiBurst(){
+      const pieces = [];
+      for(let i = 0; i < 140; i++){
+        pieces.push({
+          x: Math.random() * confettiCanvas.width,
+          y: -20,
+          r: 2 + Math.random() * 3,
+          vy: 2 + Math.random() * 6,
+          vx: -2 + Math.random() * 4,
+          life: 60 + Math.random() * 80
+        });
+      }
+
+      function anim(){
+        confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+        pieces.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.life--;
+          confettiCtx.beginPath();
+          confettiCtx.fillStyle = "rgba(255,255,255,.92)";
+          confettiCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          confettiCtx.fill();
+        });
+
+        for(let i = pieces.length - 1; i >= 0; i--){
+          if(pieces[i].life <= 0 || pieces[i].y > confettiCanvas.height + 40){
+            pieces.splice(i, 1);
+          }
+        }
+
+        if(pieces.length) requestAnimationFrame(anim);
+        else confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      }
+
+      anim();
+    }
+
+    const cursor = document.getElementById("goldCursor");
+    const particles = [];
+    let cursorEnabled = window.innerWidth > 480;
+
+    window.addEventListener("mousemove", (e) => {
+      if(cursorEnabled){
+        cursor.style.left = e.clientX + "px";
+        cursor.style.top = e.clientY + "px";
+      }
+
+      for(let i = 0; i < 4; i++){
+        particles.push({
+          x: e.clientX + (Math.random() * 10 - 5),
+          y: e.clientY + (Math.random() * 10 - 5),
+          vx: (Math.random() - 0.5) * 1.4,
+          vy: (Math.random() - 0.5) * 1.4 - 0.2,
+          life: 1,
+          size: 1.5 + Math.random() * 3.5
+        });
+      }
+    });
+
+    function animateTrail(){
+      trailCtx.clearRect(0, 0, trailCanvas.width, trailCanvas.height);
+
+      for(let i = particles.length - 1; i >= 0; i--){
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.life -= 0.02;
+
+        if(p.life <= 0){
+          particles.splice(i, 1);
+          continue;
+        }
+
+        const grad = trailCtx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.size * 4);
+        grad.addColorStop(0, `rgba(255,255,255,${p.life})`);
+        grad.addColorStop(0.45, `rgba(143,211,199,${p.life * 0.75})`);
+        grad.addColorStop(1, "rgba(143,211,199,0)");
+
+        trailCtx.beginPath();
+        trailCtx.fillStyle = grad;
+        trailCtx.arc(p.x, p.y, p.size * 3.5, 0, Math.PI * 2);
+        trailCtx.fill();
+      }
+
+      requestAnimationFrame(animateTrail);
+    }
+    animateTrail();
+
+    document.getElementById("premiumModal").addEventListener("click", (e) => {
+      if(e.target.id === "premiumModal") closeModal();
+    });
+
+    setTimeout(() => {
+      document.getElementById("loading").style.display = "none";
+      document.getElementById("main").style.display = "block";
+      document.body.style.overflow = "auto";
+    }, 1200);
+
+    applyProfileFromURL();
+    applyProfile();
+    attachAutoSave();
+    buildQR();
+    updateCountdown();
+    updateShareCard();
+    setInterval(updateCountdown, 1000);
+  </script>
+</body>
+</html>
